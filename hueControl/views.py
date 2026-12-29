@@ -8,16 +8,17 @@ from hueControl.models import Bridge
 # Create your views here.
 
 def bridge(request):
-    bridge = Bridge.objects.all()
-    print(bridge)
+
     if Bridge.objects.all().count() == 0:
         return render(request, "empty_bridge.html", {})
     else:
         bridge = Bridge.objects.all().first()
-        return render(request, "bridge.html", {"bridge": bridge})
-    if Bridge.objects.all() is not None:
-        bridge = Bridge.objects.all().first()
-        return render(request, 'bridge.html', {'bridge': bridge})
+        #lights = []
+        lights = json.loads(requests.get(f'http://{bridge.ip}/api/{bridge.username}/lights').content.decode('utf-8'))
+        for light in lights:
+            print(lights[light]['state'])
+        return render(request, "bridge.html", {"bridge": bridge, "lights": lights})
+
 
 def discover_bridge(request):
     data = requests.get('https://discovery.meethue.com/').content.decode('utf-8')

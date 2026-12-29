@@ -1,5 +1,9 @@
 {% extends 'base.html' %}
 {% block content %}
-<span>Bridge IP:"{{bridge.ip}}, Username: {{bridge.username}}</span>
-
+<span>Bridge IP: {{bridge.ip}}, Username: {{bridge.username}}</span><br>
+{% for id, light in lights.items %}
+  <span>ID: {{ id }}</span><br>
+  <span>Name: {{ light.name }}</span><br>
+  <span>State: {{ light.state.on }}, brightness: {{ light.state.bri }}</span><br>
+{% endfor %}
 {% endblock content %}
