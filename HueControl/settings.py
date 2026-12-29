@@ -39,7 +39,7 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    #'hueControl.apps.HueControlConfig',
+    'hueControl.apps.HuecontrolConfig',
     'crispy_forms',
     'crispy_bootstrap4',
 ]
